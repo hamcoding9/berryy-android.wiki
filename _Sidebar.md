@@ -6,3 +6,5 @@
 ## 🤙Ground Rule
 [Ground Rule](https://github.com/hamcoding9/BERRYY/wiki/Ground-Rule)
 ## ✏️ Conventions
+## API 명세 정리
+[API 명세 정리](https://github.com/hamcoding9/BERRYY/wiki/API-%EB%AA%85%EC%84%B8%EC%84%9C-%EC%A0%95%EB%A6%AC)
