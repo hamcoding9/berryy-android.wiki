@@ -1,4 +1,3 @@
-# Retrofit으로 XML 파싱하기
 Berryy의 온보딩 화면과 홈 화면에 들어가는 배당 순위 API는 Response의 형식으로 XML만 지원하기 때문에 컨버터 팩토리로 XML을 파싱하는 `Tikxml` 라이브러리를 사용하였습니다. `Tikxml`은 `GSON`과 사용법이 크게 다르지 않아 금방 익힐 수 있었습니다. 그럼에도 `GSON`과 완전 동일하게 생각하여 `GSON`처럼 사용해선 절대 안 됩니다! 😱 
 
 ## data class 정의
