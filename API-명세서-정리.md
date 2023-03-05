@@ -83,7 +83,7 @@
 | 주식배당사유코드명 | stckDvdnRcdNm   | x    | 무배당          |                                                         |
 | 주식일반배당금액   | stckGenrDvdnAmt | x    |                 | 1주당 현금 배당 금액                                    |
 
-# KRX 상장종목정보
+# KRX 상장종목정보 API
 
 * 종류: open API, 공공 데이터 포털
 * 금융위원회>KRX상장종목정보
