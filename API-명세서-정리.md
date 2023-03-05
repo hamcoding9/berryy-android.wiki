@@ -1,9 +1,10 @@
-* BERRYY에서 사용하는 API와 API 명세를 기록한 페이지입니다.
+* BERRYY에서 사용하는 API와 API 명세를 한 눈에 보기 위해 만든 페이지입니다.
 
 ### 목차
 
 [1. 배당 순위 API](#배당-순위-API)
 
+[2. 배당 정보 API](#배당-정보-API)
 
 
 # 배당 순위 API
@@ -11,7 +12,7 @@
 * 종류: open API, 공공 데이터 포털
 * 한국예탁결제원>주식정보서비스>배당순위조회
 
-* [링크](https://www.data.go.kr/tcs/dss/selectApiDataDetailView.do?publicDataPk=15001145)
+* [상세정보 링크](https://www.data.go.kr/tcs/dss/selectApiDataDetailView.do?publicDataPk=15001145)
 
 ### 요청 변수
 
@@ -43,3 +44,41 @@
 | 단축코드          | shotnIsin      | 6        | o    | 33660        | 6자리              |
 | 한 페이지 결과 수 | numOfRows      | 4        | x    | 2            | 한 페이지 결과 수  |
 | 페이지 번호       | pageNo         | 4        | x    | 1            | 페이지 번호        |
+
+# 배당 정보 API
+
+* 종류: open API, 공공 데이터 포털
+* 금융위원회>주식배당정보
+* [상세정보 링크](https://www.data.go.kr/tcs/dss/selectApiDataDetailView.do?publicDataPk=15043284)
+
+### 요청 변수
+
+| 항목              | 요청 변수      | 항목크기 | 필수 | 샘플          | 항목설명                                |
+| ----------------- | -------------- | -------- | ---- | ------------- | --------------------------------------- |
+| 서비스키          | serviceKey     | 4        | o    |               | 인증키                                  |
+| 결과형식          | resultType     | 4        | o    | xml           | 결과형식(xml/json)                      |
+| 기준일자          | basDt          | 4        | x    |               | 작업 또는 거래의 기준이 되는 일자(년월) |
+| 법인등록번호      | crno           | 13       | x    | 1101110057012 | 법인등록번호                            |
+| 주식발행회사명    | stckIssuCmpyNm | 1000     | x    | 동남합성      | 주식발행사의 명칭                       |
+| 한 페이지 결과 수 | numOfRows      | 4        | o    | 2             | 한 페이지 결과 수                       |
+| 페이지 번호       | pageNo         | 4        | o    | 1             | 페이지 번호                             |
+
+### 출력결과
+
+* 앱 개발에 필요한 것만 
+
+| 항목명             | 응답 변수       | 필수 | 샘플            | 항목설명                                                |
+| ------------------ | --------------- | ---- | --------------- | ------------------------------------------------------- |
+| 결과코드           | resultCode      | o    | 00              |                                                         |
+| 결과메세지         | resultMsg       | o    | NORMAL SERVICE. |                                                         |
+| 전체 결과 수       | totalCount      | o    | 35              |                                                         |
+| 기준일자           | basDt           | o    | 20230104        |                                                         |
+| 법인등록번호       | crno            | o    | 1101110057012   |                                                         |
+| ISIN코드           | isinCd          | x    | KR7023450000    | 국제 채권 식별 번호. 유가증권(채권)의 국제인증 고유번호 |
+| 주식발행회사명     | stckIssuCmpyNm  | o    | 동남합성        |                                                         |
+| 배당기준일자       | dvdnBasDt       | x    | 19941231        |                                                         |
+| 현금배당지급일자   | cashDvdnPayDt   | x    |                 |                                                         |
+| 주식배당사유코드   | stckDvdnRcd     | x    | 04              |                                                         |
+| 주식배당사유코드명 | stckDvdnRcdNm   | x    | 무배당          |                                                         |
+| 주식일반배당금액   | stckGenrDvdnAmt | x    |                 | 1주당 현금 배당 금액                                    |
+
